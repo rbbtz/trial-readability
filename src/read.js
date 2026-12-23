@@ -60,7 +60,18 @@
     return found;
   }
 
-  const api = { sentences, words, syllables, measure, jargon };
+  // Swap one term for its plainer wording everywhere, keeping a capital letter at the start.
+  function swap(text, term, plain) { return text.replace(new RegExp(`(?<![A-Za-z-])${term}(?![A-Za-z-])`, 'gi'), (m) => (m[0] !== m[0].toLowerCase() ? plain[0].toUpperCase() + plain.slice(1) : plain)); }
+  // Break the passage into scored sentences and the text between them, so the page can color each one in place.
+  function marked(text) {
+    const out = []; let at = 0;
+    for (const s of sentences(text)) { const re = new RegExp(s.split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')), m = re.exec(text.slice(at)); if (!m) continue; const from = at + m.index; if (from > at) out.push({ text: text.slice(at, from) }); out.push({ text: m[0], grade: measure(m[0]).grade, words: words(m[0]).length }); at = from + m[0].length; }
+    if (at < text.length) out.push({ text: text.slice(at) });
+    return out;
+  }
+  const minutes = (n) => n / 150; // a comfortable pace for reading aloud, in words per minute
+
+  const api = { swap, marked, minutes, sentences, words, syllables, measure, jargon };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Read = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
