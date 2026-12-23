@@ -15,7 +15,7 @@ On December 23, 2026, 2,848 studies were recruiting in New York City. I scored t
 | Measure | Result |
 |---|---|
 | Typical grade level | 17.4, past the end of college |
-| Summaries at an eighth-grade level | 38 of 2,455 |
+| Summaries at or below an eighth-grade level | 38 of 2,455 |
 | Summaries at a high school level or easier | 415 of 2,455 |
 | Typical grade, industry sponsors | 18.6 |
 | Typical grade, NIH sponsors | 15.5 |
