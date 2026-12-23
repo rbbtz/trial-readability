@@ -4,7 +4,7 @@
 
 [Open the live page](https://rbbtz.github.io/trial-readability/)
 
-![Chart of trial summaries by school grade](docs/screenshot.png)
+![Stacks of colored cards, one for each school grade, filed in a wooden box](docs/screenshot.png)
 
 The studies are real and come from ClinicalTrials.gov. The grades are calculated by this project.
 
@@ -19,6 +19,11 @@ On December 23, 2026, 2,848 studies were recruiting in New York City. I scored t
 | Summaries at a high school level or easier | 415 of 2,455 |
 | Typical grade, industry sponsors | 18.6 |
 | Typical grade, NIH sponsors | 15.5 |
+| Two cards, side by side | Shows the published summary against the rewrite, with a score on each |
+| One click to swap a word | Replaces jargon in place and rescores at once |
+| Filter by who runs the study | Drug companies, NIH and hospitals write differently |
+| Open a grade to see its studies | Goes from the pattern to a real example |
+| Read it aloud | Hearing a sentence shows whether it can be followed |
 
 The NIH recommends an eighth-grade level for patient materials, and the American Medical Association recommends sixth grade, [according to this review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8205335).
 
@@ -43,6 +48,10 @@ The NIH recommends an eighth-grade level for patient materials, and the American
 ## How I checked the scores
 
 The Flesch-Kincaid formula needs a syllable count, and my counter works by spelling rules. I compared it with the CMU Pronouncing Dictionary. They agreed on 96.2% of words. Using the dictionary moved the typical grade from 17.4 to 17.5, and the count of eighth-grade summaries from 38 to 37.
+
+## How the design works
+
+The page borrows the box of colored reading cards found in many classrooms, where each color is a level. The colors carry through: the stack, the card and each sentence use the same one. The typeface is Lexend, which was designed to be easier to read.
 
 ## Limits
 

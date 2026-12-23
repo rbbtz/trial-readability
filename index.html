@@ -1,13 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trial Readability</title><meta name="description" content="How hard are clinical trial summaries to read? Every study recruiting in New York, scored.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9402a'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h9' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap"><link rel="stylesheet" href="src/style.css"></head>
+<title>Trial Readability</title><meta name="description" content="How hard are clinical trial summaries to read? Every study recruiting in New York, filed by school grade, with a bench for rewriting one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f7f2'/%3E%3Cpath d='M4 28V12h6v16z' fill='%23179c8c'/%3E%3Cpath d='M12 28V4h7v24z' fill='%23ef8a17'/%3E%3Cpath d='M21 28V9h7v19z' fill='%23a02c6d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap"><link rel="stylesheet" href="src/style.css"></head>
 <body><header><p class="name">Trial Readability</p><h1 id="headline"></h1><p id="lede"></p></header>
+<section class="box" aria-label="Studies filed by grade"><div class="scroll"><div id="chart"></div></div><div class="front"><div id="picked" aria-live="polite"></div>
+<div class="filters"><label>Run by<select id="sponsor"><option value="">Anyone</option><option value="INDUSTRY">Drug and device companies</option><option value="NIH">NIH</option><option value="OTHER">Hospitals, universities and others</option></select></label><label>Kind<select id="type"><option value="">Any study</option><option value="INTERVENTIONAL">Tests a treatment</option><option value="OBSERVATIONAL">Watches and records</option></select></label><label>Aim for<select id="target"><option value="9">Grade 8, from the NIH</option><option value="7">Grade 6, from the AMA</option></select></label></div></div></section>
 <main>
-<section><h2>Every study recruiting in New York, by school grade</h2><div id="chart" role="img"></div><p class="note" id="charttext"></p></section>
-<section><h2>Test a summary</h2><p>Paste your own, load a study by its number, or pick an example. The score updates as you type.</p>
-<form id="find"><label for="nct">Study number</label><input id="nct" placeholder="NCT05916950" autocomplete="off"><button>Load study</button><label for="example">Example</label><select id="example"></select></form><p id="status" role="status"></p>
-<div class="bench"><div><label for="text">Summary</label><textarea id="text" spellcheck="true"></textarea></div><div aria-live="polite"><p class="score" id="score"></p><p id="verdict"></p><h3>Hardest sentences first</h3><ol id="hard"></ol><h3>Words with a plainer choice</h3><ul id="plain"></ul></div></div></section>
-<footer id="foot"></footer></main>
+<section><h2>The rewriting bench</h2><p>Load a real summary, then edit the card on the right. Each sentence takes the color of its grade.</p>
+<form id="find"><label>Study number<input id="nct" placeholder="NCT05916950" autocomplete="off"></label><button>Load study</button><label class="wide">Or an example<select id="example"></select></label></form><p id="status" role="status"></p>
+<div class="bench"><article class="card" id="before"><h3>As published</h3><p class="score"></p><div class="text"></div></article>
+<article class="card" id="after"><h3><label for="text">Your rewrite</label></h3><p class="score" aria-live="polite"></p><textarea id="text" spellcheck="true"></textarea></article></div>
+<p id="verdict" aria-live="polite"></p>
+<p class="buttons"><button type="button" id="copy">Copy the rewrite and its score</button><button type="button" id="speak">Read it aloud</button><button type="button" id="restore">Put the original back</button> <span id="done" role="status"></span></p>
+<div class="help"><div><h3>Hardest sentences in your version</h3><ol id="hard"></ol></div><div><h3>Plainer words, one click each</h3><div id="plain"></div></div></div></section>
+<section><h2>Who writes the plainest summaries?</h2><p>Each bar runs from the easiest tenth to the hardest tenth. The mark is the middle study.</p><div id="who"></div></section>
+<footer><p id="foot"></p><p>By <a href="https://github.com/rbbtz">Rob Betz</a>.</p></footer></main>
 <script src="data/trials.js"></script><script src="src/read.js"></script><script src="src/app.js"></script></body></html>
