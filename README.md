@@ -4,6 +4,8 @@
 
 [Open the live page](https://rbbtz.github.io/trial-readability/)
 
+[![Test](https://github.com/rbbtz/trial-readability/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/trial-readability/actions/workflows/test.yml)
+
 ![Stacks of colored cards, one for each school grade, filed in a wooden box](docs/screenshot.png)
 
 The studies are real and come from ClinicalTrials.gov. The grades are calculated by this project.
@@ -71,7 +73,25 @@ Open `index.html` in a browser. There is nothing to install.
 ```
 git clone https://github.com/rbbtz/trial-readability
 cd trial-readability
-node --test
+npm test
+```
+
+## Quality checks
+
+GitHub Actions runs these on every change:
+
+| Check | Tool |
+|---|---|
+| Code style and common mistakes | [Biome](https://biomejs.dev) |
+| Calculations | Node's built-in test runner |
+| Every page in a real browser, at desktop and phone size | [Playwright](https://playwright.dev) |
+| Accessibility rules, WCAG 2.1 AA | [axe](https://github.com/dequelabs/axe-core) |
+
+```
+npm install
+npm run lint
+npm test
+npm run e2e
 ```
 
 ## About
