@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial Readability</title><meta name="description" content="How hard are clinical trial summaries to read? Every study recruiting in New York, scored.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d9402a'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h9' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap"><link rel="stylesheet" href="src/style.css"></head>
+<body><header><p class="name">Trial Readability</p><h1 id="headline"></h1><p id="lede"></p></header>
+<main>
+<section><h2>Every study recruiting in New York, by school grade</h2><div id="chart" role="img"></div><p class="note" id="charttext"></p></section>
+<section><h2>Test a summary</h2><p>Paste your own, load a study by its number, or pick an example. The score updates as you type.</p>
+<form id="find"><label for="nct">Study number</label><input id="nct" placeholder="NCT05916950" autocomplete="off"><button>Load study</button><label for="example">Example</label><select id="example"></select></form><p id="status" role="status"></p>
+<div class="bench"><div><label for="text">Summary</label><textarea id="text" spellcheck="true"></textarea></div><div aria-live="polite"><p class="score" id="score"></p><p id="verdict"></p><h3>Hardest sentences first</h3><ol id="hard"></ol><h3>Words with a plainer choice</h3><ul id="plain"></ul></div></div></section>
+<footer id="foot"></footer></main>
+<script src="data/trials.js"></script><script src="src/read.js"></script><script src="src/app.js"></script></body></html>

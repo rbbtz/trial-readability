@@ -1,2 +1,72 @@
-# trial-readability
-How hard are clinical trial summaries to read? Every study recruiting in New York, scored
+# Trial Readability
+
+**Can a patient read the summary of a clinical trial they might join?**
+
+[Open the live page](https://rbbtz.github.io/trial-readability/)
+
+![Chart of trial summaries by school grade](docs/screenshot.png)
+
+The studies are real and come from ClinicalTrials.gov. The grades are calculated by this project.
+
+## What I found
+
+On December 23, 2026, 2,848 studies were recruiting in New York City. I scored the 2,455 with a summary of at least 30 words.
+
+| Measure | Result |
+|---|---|
+| Typical grade level | 17.4, past the end of college |
+| Summaries at an eighth-grade level | 38 of 2,455 |
+| Summaries at a high school level or easier | 415 of 2,455 |
+| Typical grade, industry sponsors | 18.6 |
+| Typical grade, NIH sponsors | 15.5 |
+
+The NIH recommends an eighth-grade level for patient materials, and the American Medical Association recommends sixth grade, [according to this review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8205335).
+
+## Who it is for
+
+**Primary user:** the study coordinator who writes or edits the summary.
+
+**Job to be done:** show me which sentences are hardest, so I can fix those first.
+
+**Secondary user:** a patient advocate who wants evidence that this is common.
+
+## What it does
+
+| Feature | Why it is there |
+|---|---|
+| Chart of every study | Shows that hard summaries are the norm |
+| Score as you type | Editing goes faster with an immediate answer |
+| Hardest sentences first | A grade alone does not say what to change |
+| Plainer words | Gives a starting point for common medical terms |
+| Load by study number | Lets a coordinator check their own study |
+
+## How I checked the scores
+
+The Flesch-Kincaid formula needs a syllable count, and my counter works by spelling rules. I compared it with the CMU Pronouncing Dictionary. They agreed on 96.2% of words. Using the dictionary moved the typical grade from 17.4 to 17.5, and the count of eighth-grade summaries from 38 to 37.
+
+## Limits
+
+- The formula measures sentence and word length. It cannot tell whether a passage is clear or correct.
+- Drug and disease names raise the grade even when they are necessary.
+- Suggested words need a medical review before anyone publishes them.
+- Not tested with users yet. I would measure whether edited summaries bring more qualified calls to a study.
+
+## Refresh the data
+
+`node scripts/get_trials.js` downloads the current studies and scores them again.
+
+## Run it
+
+Open `index.html` in a browser. There is nothing to install.
+
+```
+git clone https://github.com/rbbtz/trial-readability
+cd trial-readability
+node --test
+```
+
+## About
+
+I'm [Rob Betz](https://github.com/rbbtz), a product manager in Brooklyn. I have worked at a health education company.
+
+MIT license.
