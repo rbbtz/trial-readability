@@ -11,16 +11,11 @@
   const n = (x) => x.toLocaleString('en-US'),
     sorted = (a) => [...a].sort((x, y) => x - y),
     mid = (a, q = 0.5) => sorted(a)[Math.floor(a.length * q)];
-  // One color per level, like the boxed reading cards used in classrooms. White text passes on each of them.
+  // Three colors: up to grade 8, high school, and college or beyond. White text passes on each of them.
   const LEVELS = [
-    [6, '#0b7d70'],
-    [8, '#23794a'],
-    [10, '#a35f00'],
-    [12, '#c04a12'],
-    [14, '#c22f45'],
-    [16, '#a02c6d'],
-    [20, '#74349a'],
-    [99, '#45318c'],
+    [8, '#0a4fd0'],
+    [12, '#d3182c'],
+    [99, '#111111'],
   ];
   const color = (g) => LEVELS.find(([max]) => Math.floor(g) <= max)[1];
   let target = 9,
@@ -68,7 +63,12 @@
     const p = $('picked');
     p.replaceChildren();
     if (bin === null)
-      p.append(el('p', 'Open a card stack to see the studies filed there, then send one to the bench.'));
+      p.append(
+        el(
+          'p',
+          'Blue stacks read at grade 8 or lower. Red is high school. Black is college and beyond. Open a stack to see its studies, then send one to the bench.',
+        ),
+      );
     else {
       const b = bins[bin],
         line = el('p');
