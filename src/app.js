@@ -11,11 +11,11 @@
   const n = (x) => x.toLocaleString('en-US'),
     sorted = (a) => [...a].sort((x, y) => x - y),
     mid = (a, q = 0.5) => sorted(a)[Math.floor(a.length * q)];
-  // Three colors: up to grade 8, high school, and college or beyond. White text passes on each of them.
+  // Three colors: up to grade 8, high school, and college or beyond. Dark text goes on the two light ones.
   const LEVELS = [
-    [8, '#0a4fd0'],
-    [12, '#d3182c'],
-    [99, '#111111'],
+    [8, '#ffffff'],
+    [12, '#f5ecc2'],
+    [99, '#253122'],
   ];
   const color = (g) => LEVELS.find(([max]) => Math.floor(g) <= max)[1];
   let target = 9,
@@ -44,6 +44,7 @@
         k.type = 'button';
         k.disabled = !b.length;
         k.style.setProperty('--c', color(g));
+        if (Math.floor(g) <= 12) k.style.setProperty('--on', '#253122');
         k.style.setProperty('--h', `${(b.length / top) * (innerWidth < 860 ? 190 : 262)}px`);
         k.setAttribute('aria-pressed', String(bin === g));
         k.append(
@@ -66,7 +67,7 @@
       p.append(
         el(
           'p',
-          'Blue stacks read at grade 8 or lower. Red is high school. Black is college and beyond. Open a stack to see its studies, then send one to the bench.',
+          'White stacks read at grade 8 or lower. Pale yellow is high school. Dark green is college and beyond. Open a stack to see its studies, then send one to the bench.',
         ),
       );
     else {

@@ -1,9 +1,9 @@
 /* Statistics as stacked pictures, after the Isotype charts Otto Neurath and Gerd Arntz made in Vienna. Every bar is a pile of books. Lexend was drawn to make reading easier. */
 :root {
-  --ink: #111;
-  --soft: #4a4a4a;
-  --page: #ffcb05;
-  --line: #d6d6d6;
+  --ink: #253122;
+  --soft: #55604f;
+  --page: #f48067;
+  --line: #c9cfc4;
   color-scheme: light;
 }
 * {
@@ -36,7 +36,7 @@ textarea {
   color: inherit;
 }
 :focus-visible {
-  outline: 3px solid #1650c8;
+  outline: 3px solid #437742;
   outline-offset: 2px;
 }
 header {
@@ -92,7 +92,7 @@ h1 {
   font-size: 17px;
   padding: 4px 0 5px;
   background: var(--c);
-  color: #fff;
+  color: var(--on, #fff);
   min-height: 34px;
   margin-top: 2px;
 }
@@ -100,7 +100,7 @@ h1 {
   display: block;
   height: var(--h);
   background: linear-gradient(90deg, var(--c) 0 16%, #fff 16% 26%, var(--c) 26%);
-  mask: repeating-linear-gradient(#000 0 9px, #0000 9px 11px);
+  mask: repeating-linear-gradient(#253122 0 9px, #0000 9px 11px);
 }
 #chart small {
   font-size: 14px;
@@ -237,8 +237,8 @@ button:hover {
   margin-top: 8px;
 }
 .card {
-  background: #f3f3f3;
-  border-top: 50px solid var(--c, #111);
+  background: #edefe8;
+  border-top: 50px solid var(--c, #253122);
   padding: 0 24px 24px;
   position: relative;
   display: flex;
@@ -253,7 +253,7 @@ button:hover {
   padding: 0 24px;
   line-height: 50px;
   color: #fff;
-  background: var(--c, #111);
+  background: var(--c, #253122);
 }
 .card .score {
   font-size: 46px;
@@ -353,7 +353,7 @@ ol {
 .span div {
   position: relative;
   height: 38px;
-  background: #ececec;
+  background: #edefe8;
 }
 .span i {
   position: absolute;

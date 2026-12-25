@@ -6,7 +6,7 @@
 
 [![Test](https://github.com/rbbtz/trial-readability/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/trial-readability/actions/workflows/test.yml)
 
-![Stacks of books in blue, red and black, one stack for each school grade](docs/screenshot.png)
+![Stacks of books in white, pale yellow and dark green, one stack for each school grade](docs/screenshot.png)
 
 The studies are real and come from ClinicalTrials.gov. The grades are calculated by this project.
 
@@ -53,7 +53,9 @@ The Flesch-Kincaid formula needs a syllable count, and my counter works by spell
 
 ## How the design works
 
-The chart follows Isotype, the picture statistics that Otto Neurath and Gerd Arntz developed in Vienna. Each bar is a pile of books. Blue is grade 8 or lower, red is high school and black is college and beyond. The stack, the card and each sentence use the same three colors. The typeface is Lexend, which was designed to be easier to read.
+The chart follows Isotype, the picture statistics that Otto Neurath and Gerd Arntz developed in Vienna. Each bar is a pile of books. White is grade 8 or lower, pale yellow is high school and dark green is college and beyond. The stack, the card and each sentence use the same three colors. The typeface is Lexend, which was designed to be easier to read.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## Limits
 
